@@ -64,10 +64,5 @@ Hiya,
 ![merging](images/merging-pull-req1.png)
 ![merging2](images/merging-pull-req2.png)
 
-## Repo contents
-`README.md`
-`.gitignore`
-`requirements.txt`
-
 
 
