@@ -52,3 +52,8 @@ Hiya,
 
 - [ ]	Merging and deploying to main branch
 
+## Repo contents
+`README.md`
+`.gitignore`
+`requirements.txt`
+
