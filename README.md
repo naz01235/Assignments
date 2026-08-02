@@ -57,7 +57,8 @@ Hiya,
 
 ![adding commits](images/commits.png)
 
-- [ ] Opening a pull request 
+- [ ] Opening a pull request
+![opening pull request](images/opening-pull-request.png)
 
 - [ ]	Merging and deploying to main branch
 
