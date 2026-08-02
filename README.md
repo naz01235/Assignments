@@ -41,6 +41,7 @@ Hiya,
 # First Assignment 
 
 ### Criteria 
+---
 - [ ] Checking the status
 
 - [ ] Creating a branch 
