@@ -38,8 +38,9 @@ Hiya,
 
 + I also have a Level 2 Certificate in Understanding Coding 
 
-# **First** Assignment 
+# First Assignment 
 
+### Criteria 
 - [ ] Checking the status
 
 - [ ] Creating a branch 
