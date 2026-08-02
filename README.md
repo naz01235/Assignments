@@ -1,8 +1,12 @@
 > [!NOTE]  
-> I am a newbie❗ Proceed with caution ❗
+> I am a newbie❗
+> 
+> Proceed with caution 😆❗
 
 # CFG-Assignments
 A place to store all my CFGdegree assignments!
+
+![CFG Logo](https://media.licdn.com/dms/image/v2/D5622AQFRaenXZUEeuA/feedshare-shrink_800/B56ZeIJFsdG0Ag-/0/1750335774639?e=2147483647&v=beta&t=kPN0HsmZZls0JD2p1UHl9TsP2mEoIYYtuqDlXLQzPAY)
 
 ## About me
 
@@ -35,3 +39,16 @@ Hiya,
 + I also have a Level 2 Certificate in Understanding Coding 
 
 # **First** Assignment 
+
+- [ ] Checking the status
+
+- [ ] Creating a branch 
+
+- [ ] Adding files to a branch
+
+- [ ] Adding commits with meaningful messages
+
+- [ ] Opening a pull request 
+
+- [ ]	Merging and deploying to main branch
+
