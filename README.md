@@ -42,25 +42,25 @@ Hiya,
 
 ### Criteria 
 ---
-- [ ] Checking the status
+- [x] Checking the status
 
 ![checking the status](images/gitstatus1.png)
 
-- [ ] Creating a branch 
+- [x] Creating a branch 
 
 ![creating a branch](images/creating-branch.png)
 
-- [ ] Adding files to a branch
+- [x] Adding files to a branch
 ![adding files to branch](images/adding-files-to-branch.png)
 
-- [ ] Adding commits with meaningful messages
+- [x] Adding commits with meaningful messages
 
 ![adding commits](images/commits.png)
 
-- [ ] Opening a pull request
+- [x] Opening a pull request
 ![opening pull request](images/opening-pull-request.png)
 
-- [ ]	Merging and deploying to main branch
+- [x]	Merging and deploying to main branch
 ![merging](images/merging-pull-req1.png)
 ![merging2](images/merging-pull-req2.png)
 
