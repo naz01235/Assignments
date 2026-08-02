@@ -44,6 +44,8 @@ Hiya,
 ---
 - [ ] Checking the status
 
+![checking the status](images/gitstatus.png)
+
 - [ ] Creating a branch 
 
 - [ ] Adding files to a branch
@@ -58,4 +60,6 @@ Hiya,
 `README.md`
 `.gitignore`
 `requirements.txt`
+
+
 
