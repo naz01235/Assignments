@@ -61,6 +61,8 @@ Hiya,
 ![opening pull request](images/opening-pull-request.png)
 
 - [ ]	Merging and deploying to main branch
+![merging](images/merging-pull-req1.png)
+![merging2](images/merging-pull-req2.png)
 
 ## Repo contents
 `README.md`
