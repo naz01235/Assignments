@@ -1,3 +1,6 @@
+> [!NOTE]  
+> I am a newbie❗ Proceed with caution ❗
+
 # CFG-Assignments
 A place to store all my CFGdegree assignments!
 
