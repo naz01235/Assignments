@@ -44,7 +44,7 @@ Hiya,
 ---
 - [ ] Checking the status
 
-![checking the status](images/gitstatus.png)
+![checking the status](images/gitstatus1.png)
 
 - [ ] Creating a branch 
 
