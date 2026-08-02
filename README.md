@@ -44,11 +44,18 @@ Hiya,
 ---
 - [ ] Checking the status
 
+![checking the status](images/gitstatus.png)
+
 - [ ] Creating a branch 
 
+![creating a branch](images/creating-branch.png)
+
 - [ ] Adding files to a branch
+![adding files to branch](images/adding-files-to-branch.png)
 
 - [ ] Adding commits with meaningful messages
+
+![adding commits](images/commits.png)
 
 - [ ] Opening a pull request 
 
@@ -58,4 +65,6 @@ Hiya,
 `README.md`
 `.gitignore`
 `requirements.txt`
+
+
 
