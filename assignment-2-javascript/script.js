@@ -11,7 +11,7 @@
 // and if..else statements to branch the logic of your program
 // 	Use a data structure like an array to store values
 // Use a loop or a while loop to reduce repetition
-// ●	Use function>s< to make code reusable
+//Use functions to make code reusable
 // Use console.log to display messages
 // ●	Use some HTML and CSS to create a basic website.
 // //   Use at least 4 different HTML tags and style at least 2 of them.
@@ -62,6 +62,17 @@ document.getElementById("submitName").onclick = () => {
   document.getElementById("quizName").textContent = `${name}'s SKIN CARE QUIZ`;
 };
 
+// enter button
+const submitEnter = (propertyId, submitId) => {
+  document.getElementById(propertyId).addEventListener("keyup", (enter) => {
+    if (enter.key === "Enter") {
+      document.getElementById(submitId).click();
+    }
+  });
+};
+
+submitEnter("yourName", "submitName");
+
 //log age to check for retinoid use and *mature skin*
 document.getElementById("submitAge").onclick = () => {
   age = document.getElementById("yourAge").value;
@@ -76,6 +87,8 @@ document.getElementById("submitAge").onclick = () => {
     document.getElementById("recommendRetinoid").style.display = "block";
   }
 };
+
+submitEnter("yourAge", "submitAge");
 
 //used retinoids before
 document.getElementById("retinoidYes").onclick = () => {
@@ -146,6 +159,5 @@ document.getElementById("submitConcerns").onclick = () => {
   for (let i = 0; i < selectedConcerns.length; i++) {
     skincareAnswers.push(selectedConcerns[i].value);
   }
-
   console.log(skincareAnswers);
 };
