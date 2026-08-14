@@ -55,10 +55,6 @@ let name;
 let age;
 let skincareAnswers = [];
 
-function showQuestion(questionId) {
-  document.getElementById(questionId).style.display = "block";
-}
-
 // change title name
 document.getElementById("submitName").onclick = () => {
   name = document.getElementById("yourName").value;
@@ -78,8 +74,6 @@ document.getElementById("submitAge").onclick = () => {
 
   if (age >= 25) {
     document.getElementById("recommendRetinoid").style.display = "block";
-  } else {
-    showQuestion("nextQuestion");
   }
 };
 
@@ -107,7 +101,6 @@ document.getElementById("recommendationsYes").onclick = () => {
 // would not like retinol recommendations
 document.getElementById("recommendationsNo").onclick = () => {
   document.getElementById("interestedInRetinol").textContent = "Noted✅";
-  showQuestion("nextQuestion");
 };
 
 // want retinal
@@ -115,7 +108,6 @@ document.getElementById("strongerYes").onclick = () => {
   skincareAnswers.push("retinal");
   console.log(skincareAnswers);
   document.getElementById("usedRetinoid").textContent = "Noted✅";
-  showQuestion("nextQuestion");
 };
 
 // want retinol
@@ -123,7 +115,6 @@ document.getElementById("strongerNo").onclick = () => {
   skincareAnswers.push("retinol");
   console.log(skincareAnswers);
   document.getElementById("usedRetinoid").textContent = "Noted✅";
-  showQuestion("nextQuestion");
 };
 
 const addSkinAnswer = (answer) => {
@@ -147,10 +138,6 @@ document.getElementById("combination").onclick = () => {
 document.getElementById("sensitive").onclick = () => {
   addSkinAnswer("sensitive");
 };
-
-showQuestion("nextQuestion");
-
-showQuestion("lastQuestion");
 
 document.getElementById("submitConcerns").onclick = () => {
   const selectedConcerns = document.querySelectorAll(".concern:checked");
