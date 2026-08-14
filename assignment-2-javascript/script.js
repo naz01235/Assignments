@@ -8,17 +8,17 @@
 // The HTML and CSS should be simple but present. The primary focus is on JavaScript.
 
 // ●	Use boolean values and if..else statements to branch the logic of your program
-// ●	Use a data structure like an array to store values
+// 	Use a data structure like an array to store values
 // ●	Use a loop or a while loop to reduce repetition
 // ●	Use functions to make code reusable
-// ●	Use console.log to display messages
+// Use console.log to display messages
 // ●	Use some HTML and CSS to create a basic website.
 // //   Use at least 4 different HTML tags and style at least 2 of them.
 // //   This does not need to look good! It is just a demo of what is covered.
-// ●	Get input from the user on a web page
-// ●	Make changes to the HTML using JavaScript
-// ●	Make changes to the CSS using JavaScript
-// ●	Use an event to trigger a change to a web page
+// Get input from the user on a web page
+// Make changes to the HTML using JavaScript
+// Make changes to the CSS using JavaScript
+// Use an event to trigger a change to a web page
 
 //
 //
@@ -58,10 +58,13 @@
 let name;
 let age;
 let recommendRetinoid;
-let usedRetinoid;
 let skincareAnswers = [];
 
-//change title name
+function showQuestion() {
+  document.getElementById("nextQuestion").style.display = "block";
+}
+
+// change title name
 document.getElementById("submitName").onclick = () => {
   name = document.getElementById("yourName").value;
   console.log(name);
@@ -72,12 +75,16 @@ document.getElementById("submitName").onclick = () => {
 document.getElementById("submitAge").onclick = () => {
   age = document.getElementById("yourAge").value;
   console.log(age);
+
+  if (age >= 45) {
+    skincareAnswers.push("mature skin");
+    console.log(skincareAnswers);
+  }
+
   if (age >= 25) {
-    recommendRetinoid = true;
     document.getElementById("recommendRetinoid").style.display = "block";
   } else {
-    recommendRetinoid = false;
-    document.getElementById("nextQuestion").style.display = "block";
+    showQuestion();
   }
 };
 
@@ -88,7 +95,7 @@ document.getElementById("retinoidYes").onclick = () => {
   console.log("used retinoids before");
 };
 
-//have not used retinoids before
+// have not used retinoids before
 document.getElementById("retinoidNo").onclick = () => {
   document.getElementById("recommendRetinoid").style.display = "none";
   document.getElementById("interestedInRetinol").style.display = "block";
@@ -99,24 +106,26 @@ document.getElementById("retinoidNo").onclick = () => {
 document.getElementById("recommendationsYes").onclick = () => {
   skincareAnswers.push("retinol");
   console.log(skincareAnswers);
-  document.getElementById("interestedInRetinol").textContent = "noted✅";
+  document.getElementById("interestedInRetinol").textContent = "Noted✅";
 };
 
 // would not like retinol recommendations
 document.getElementById("recommendationsNo").onclick = () => {
-  document.getElementById("nextQuestion").style.display = "block";
+  showQuestion();
 };
 
-//want retinal
+// want retinal
 document.getElementById("strongerYes").onclick = () => {
   skincareAnswers.push("retinal");
   console.log(skincareAnswers);
-  document.getElementById("usedRetinoid").textContent = "noted✅";
+  document.getElementById("usedRetinoid").textContent = "Noted✅";
+  showQuestion();
 };
 
 // want retinol
 document.getElementById("strongerNo").onclick = () => {
   skincareAnswers.push("retinol");
   console.log(skincareAnswers);
-  document.getElementById("usedRetinoid").textContent = "noted✅";
+  document.getElementById("usedRetinoid").textContent = "Noted✅";
+  showQuestion();
 };
