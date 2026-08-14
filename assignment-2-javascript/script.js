@@ -73,7 +73,7 @@ const submitEnter = (propertyId, submitId) => {
 
 submitEnter("yourName", "submitName");
 
-//log age to check for retinoid use and *mature skin*
+//log age to check for retinoid use and mature skin
 document.getElementById("submitAge").onclick = () => {
   age = document.getElementById("yourAge").value;
   console.log(age);
@@ -130,6 +130,7 @@ document.getElementById("strongerNo").onclick = () => {
   document.getElementById("usedRetinoid").textContent = "Noted✅";
 };
 
+//select skin type
 const addSkinAnswer = (answer) => {
   skincareAnswers.push(answer);
   console.log(skincareAnswers);
@@ -152,6 +153,7 @@ document.getElementById("sensitive").onclick = () => {
   addSkinAnswer("sensitive");
 };
 
+// collect all skin care concerns
 document.getElementById("submitConcerns").onclick = () => {
   const selectedConcerns = document.querySelectorAll(".concern:checked");
   document.getElementById("lastQuestion").textContent = "Noted✅";
