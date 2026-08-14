@@ -85,12 +85,38 @@ document.getElementById("submitAge").onclick = () => {
 document.getElementById("retinoidYes").onclick = () => {
   document.getElementById("recommendRetinoid").style.display = "none";
   document.getElementById("usedRetinoid").style.display = "block";
-  usedRetinoid = true;
+  console.log("used retinoids before");
 };
 
 //have not used retinoids before
 document.getElementById("retinoidNo").onclick = () => {
   document.getElementById("recommendRetinoid").style.display = "none";
   document.getElementById("interestedInRetinol").style.display = "block";
-  usedRetinoid = false;
+  console.log("has not used retinoids before");
+};
+
+// would like retinol recommendations
+document.getElementById("recommendationsYes").onclick = () => {
+  skincareAnswers.push("retinol");
+  console.log(skincareAnswers);
+  document.getElementById("interestedInRetinol").textContent = "noted✅";
+};
+
+// would not like retinol recommendations
+document.getElementById("recommendationsNo").onclick = () => {
+  document.getElementById("nextQuestion").style.display = "block";
+};
+
+//want retinal
+document.getElementById("strongerYes").onclick = () => {
+  skincareAnswers.push("retinal");
+  console.log(skincareAnswers);
+  document.getElementById("usedRetinoid").textContent = "noted✅";
+};
+
+// want retinol
+document.getElementById("strongerNo").onclick = () => {
+  skincareAnswers.push("retinol");
+  console.log(skincareAnswers);
+  document.getElementById("usedRetinoid").textContent = "noted✅";
 };
