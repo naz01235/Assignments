@@ -10,7 +10,7 @@
 // ●	Use boolean values
 // and if..else statements to branch the logic of your program
 // 	Use a data structure like an array to store values
-// ●	Use a loop or a while loop to reduce repetition
+// Use a loop or a while loop to reduce repetition
 // ●	Use function>s< to make code reusable
 // Use console.log to display messages
 // ●	Use some HTML and CSS to create a basic website.
@@ -55,8 +55,8 @@ let name;
 let age;
 let skincareAnswers = [];
 
-function showQuestion() {
-  document.getElementById("nextQuestion").style.display = "block";
+function showQuestion(questionId) {
+  document.getElementById(questionId).style.display = "block";
 }
 
 // change title name
@@ -79,7 +79,7 @@ document.getElementById("submitAge").onclick = () => {
   if (age >= 25) {
     document.getElementById("recommendRetinoid").style.display = "block";
   } else {
-    showQuestion();
+    showQuestion("nextQuestion");
   }
 };
 
@@ -106,7 +106,8 @@ document.getElementById("recommendationsYes").onclick = () => {
 
 // would not like retinol recommendations
 document.getElementById("recommendationsNo").onclick = () => {
-  showQuestion();
+  document.getElementById("interestedInRetinol").textContent = "Noted✅";
+  showQuestion("nextQuestion");
 };
 
 // want retinal
@@ -114,7 +115,7 @@ document.getElementById("strongerYes").onclick = () => {
   skincareAnswers.push("retinal");
   console.log(skincareAnswers);
   document.getElementById("usedRetinoid").textContent = "Noted✅";
-  showQuestion();
+  showQuestion("nextQuestion");
 };
 
 // want retinol
@@ -122,7 +123,7 @@ document.getElementById("strongerNo").onclick = () => {
   skincareAnswers.push("retinol");
   console.log(skincareAnswers);
   document.getElementById("usedRetinoid").textContent = "Noted✅";
-  showQuestion();
+  showQuestion("nextQuestion");
 };
 
 const addSkinAnswer = (answer) => {
@@ -147,15 +148,9 @@ document.getElementById("sensitive").onclick = () => {
   addSkinAnswer("sensitive");
 };
 
-showQuestion();
+showQuestion("nextQuestion");
 
-const addSkinConcern = (answer) => {
-  skincareAnswers.push(answer);
-  console.log(skincareAnswers);
-  document.getElementById("lastQuestion").textContent = "Noted✅";
-};
-
-document.getElementById("lastQuestion").style.display = "block";
+showQuestion("lastQuestion");
 
 document.getElementById("submitConcerns").onclick = () => {
   const selectedConcerns = document.querySelectorAll(".concern:checked");
