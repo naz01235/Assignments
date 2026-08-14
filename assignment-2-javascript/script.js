@@ -7,10 +7,11 @@
 //Create a web app that takes input from the user and updates the web page based on the input.
 // The HTML and CSS should be simple but present. The primary focus is on JavaScript.
 
-// ●	Use boolean values and if..else statements to branch the logic of your program
+// ●	Use boolean values
+// and if..else statements to branch the logic of your program
 // 	Use a data structure like an array to store values
 // ●	Use a loop or a while loop to reduce repetition
-// ●	Use functions to make code reusable
+// ●	Use function>s< to make code reusable
 // Use console.log to display messages
 // ●	Use some HTML and CSS to create a basic website.
 // //   Use at least 4 different HTML tags and style at least 2 of them.
@@ -43,21 +44,15 @@
 
 // Questions to determine your skintype:
 
-// - determine age, if over 25 recommend a retinoid, if new retinol, if wanting stronger retinal
 // - reccomend SPF regardless - just different budget
 // - reccomend, cleanser, toner, eye cream, lip balm, exfoliator, moisturiser
 // - pore strips for blackhead
 // - day and night
 // - face mask
-// - other skin concerns like rosacea, excema, aging, hyperpigmentation,blackheads, barrier repair
-// - mature skin
-// - aecne, whiteheads
 // - azelaic acid, niacinemide, vitamin c,
-// -skintypes: normal, oily, dry, dehydrated, sensitive, acneprone, combination
 
 let name;
 let age;
-let recommendRetinoid;
 let skincareAnswers = [];
 
 function showQuestion() {
@@ -128,4 +123,47 @@ document.getElementById("strongerNo").onclick = () => {
   console.log(skincareAnswers);
   document.getElementById("usedRetinoid").textContent = "Noted✅";
   showQuestion();
+};
+
+const addSkinAnswer = (answer) => {
+  skincareAnswers.push(answer);
+  console.log(skincareAnswers);
+  document.getElementById("nextQuestion").textContent = "Noted✅";
+};
+
+document.getElementById("dry").onclick = () => {
+  addSkinAnswer("dry");
+};
+document.getElementById("normal").onclick = () => {
+  addSkinAnswer("normal");
+};
+document.getElementById("oily").onclick = () => {
+  addSkinAnswer("oily");
+};
+document.getElementById("combination").onclick = () => {
+  addSkinAnswer("combination");
+};
+document.getElementById("sensitive").onclick = () => {
+  addSkinAnswer("sensitive");
+};
+
+showQuestion();
+
+const addSkinConcern = (answer) => {
+  skincareAnswers.push(answer);
+  console.log(skincareAnswers);
+  document.getElementById("lastQuestion").textContent = "Noted✅";
+};
+
+document.getElementById("lastQuestion").style.display = "block";
+
+document.getElementById("submitConcerns").onclick = () => {
+  const selectedConcerns = document.querySelectorAll(".concern:checked");
+  document.getElementById("lastQuestion").textContent = "Noted✅";
+
+  for (let i = 0; i < selectedConcerns.length; i++) {
+    skincareAnswers.push(selectedConcerns[i].value);
+  }
+
+  console.log(skincareAnswers);
 };
