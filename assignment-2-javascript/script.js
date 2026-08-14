@@ -8,7 +8,7 @@
 // The HTML and CSS should be simple but present. The primary focus is on JavaScript.
 
 // ●	Use boolean values
-// and if..else statements to branch the logic of your program
+// ●    and if..else statements to branch the logic of your program
 // 	Use a data structure like an array to store values
 // Use a loop or a while loop to reduce repetition
 //Use functions to make code reusable
@@ -40,20 +40,12 @@
 //Questions 1 and 2
 //A. Git Hygiene (3 marks)
 
-//QUIZ
-
-// Questions to determine your skintype:
-
-// - reccomend SPF regardless - just different budget
-// - reccomend, cleanser, toner, eye cream, lip balm, exfoliator, moisturiser
-// - pore strips for blackhead
-// - day and night
-// - face mask
-// - azelaic acid, niacinemide, vitamin c,
-
 let name;
 let age;
 let skincareAnswers = [];
+let skincareRecommendations = [];
+
+//QUIZ PAGE
 
 // change title name
 document.getElementById("submitName").onclick = () => {
@@ -106,8 +98,8 @@ document.getElementById("retinoidNo").onclick = () => {
 
 // would like retinol recommendations
 document.getElementById("recommendationsYes").onclick = () => {
-  skincareAnswers.push("retinol");
-  console.log(skincareAnswers);
+  skincareRecommendations.push("retinol");
+  console.log(skincareRecommendations);
   document.getElementById("interestedInRetinol").textContent = "Noted✅";
 };
 
@@ -118,15 +110,15 @@ document.getElementById("recommendationsNo").onclick = () => {
 
 // want retinal
 document.getElementById("strongerYes").onclick = () => {
-  skincareAnswers.push("retinal");
-  console.log(skincareAnswers);
+  skincareRecommendations.push("retinal");
+  console.log(skincareRecommendations);
   document.getElementById("usedRetinoid").textContent = "Noted✅";
 };
 
 // want retinol
 document.getElementById("strongerNo").onclick = () => {
-  skincareAnswers.push("retinol");
-  console.log(skincareAnswers);
+  skincareRecommendations.push("retinol");
+  console.log(skincareRecommendations);
   document.getElementById("usedRetinoid").textContent = "Noted✅";
 };
 
@@ -138,19 +130,19 @@ const addSkinAnswer = (answer) => {
 };
 
 document.getElementById("dry").onclick = () => {
-  addSkinAnswer("dry");
+  addSkinAnswer("dry skin type");
 };
 document.getElementById("normal").onclick = () => {
-  addSkinAnswer("normal");
+  addSkinAnswer("normal skin type");
 };
 document.getElementById("oily").onclick = () => {
-  addSkinAnswer("oily");
+  addSkinAnswer("oily skin type");
 };
 document.getElementById("combination").onclick = () => {
-  addSkinAnswer("combination");
+  addSkinAnswer("combination skin type");
 };
 document.getElementById("sensitive").onclick = () => {
-  addSkinAnswer("sensitive");
+  addSkinAnswer("sensitive skin type");
 };
 
 // collect all skin care concerns
@@ -163,3 +155,37 @@ document.getElementById("submitConcerns").onclick = () => {
   }
   console.log(skincareAnswers);
 };
+
+//reveal results
+
+document.getElementById("shareResults").onclick = () => {
+  let result = "";
+
+  for (let i = 0; i < skincareAnswers.length; i++) {
+    result += skincareAnswers[i] + "<br>";
+  }
+  document.getElementById("results").innerHTML = result;
+};
+
+// BASKET PAGE
+
+// budget: low or high
+
+// moisturiser + cleanser
+//if skintype dry
+//if skintype oily
+//if skintype combination
+//if skintype sensitive
+//if skintype normal
+
+//retinol, retinal or none
+
+//everyone gets an SPF
+
+//..skin care concerns..//
+
+// for blackheads recommend pore strips
+// for barrier repair recommend extra cream
+// for rosacea recommend toner
+// for hyperpigmentation recommend vitamin c and azelaic acid
+// for excema heavy duty cream
