@@ -56,27 +56,41 @@
 // -skintypes: normal, oily, dry, dehydrated, sensitive, acneprone, combination
 
 let name;
-let homepageName;
 let age;
 let recommendRetinoid;
+let usedRetinoid;
+let skincareAnswers = [];
 
+//change title name
 document.getElementById("submitName").onclick = () => {
   name = document.getElementById("yourName").value;
   console.log(name);
   document.getElementById("quizName").textContent = `${name}'s SKIN CARE QUIZ`;
 };
 
+//log age to check for retinoid use and *mature skin*
 document.getElementById("submitAge").onclick = () => {
   age = document.getElementById("yourAge").value;
   console.log(age);
   if (age >= 25) {
     recommendRetinoid = true;
-  } else if (age < 25) {
-    recommendRetinoid = false;
-  }
-  if (recommendRetinoid) {
-    console.log("Have you ever used retinoids?");
+    document.getElementById("recommendRetinoid").style.display = "block";
   } else {
-    console.log("next question");
+    recommendRetinoid = false;
+    document.getElementById("nextQuestion").style.display = "block";
   }
+};
+
+//used retinoids before
+document.getElementById("retinoidYes").onclick = () => {
+  document.getElementById("recommendRetinoid").style.display = "none";
+  document.getElementById("usedRetinoid").style.display = "block";
+  usedRetinoid = true;
+};
+
+//have not used retinoids before
+document.getElementById("retinoidNo").onclick = () => {
+  document.getElementById("recommendRetinoid").style.display = "none";
+  document.getElementById("interestedInRetinol").style.display = "block";
+  usedRetinoid = false;
 };

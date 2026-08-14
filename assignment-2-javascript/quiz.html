@@ -13,14 +13,45 @@
     <a href="basket.html">
       <button>BASKET</button>
     </a>
-    <h1 id="quizName">SKIN CARE QUIZ</h1>
-    <label> What is your name?</label>
-    <input id="yourName">
-    <button id="submitName"> submit </button>
-    <p></p>
-    <label> What is your age?</label>
-    <input id="yourAge" type="number">
-    <button id="submitAge"> submit </button>
+    <div>
+      <h1 id="quizName">SKIN CARE QUIZ</h1>
+      <label> What is your name?</label>
+      <input id="yourName" />
+      <button id="submitName">submit</button>
+      <p></p>
+      <label> What is your age?</label>
+      <input id="yourAge" type="number" min="1" />
+      <button id="submitAge">submit</button>
+    </div>
+    <div id="recommendRetinoid" style="display: none;">
+      <p>Have you ever used retinoids before?</p>
+      <label>
+        <button id="retinoidYes">yes</button>
+        <button id="retinoidNo">no</button>
+      </label>
+    </div>
+    <div id="usedRetinoid" style="display: none;">
+      <p>Would you consider using something stronger, like retinal?</p>
+      <button id="strongerYes">yes</button>
+      <button id="strongerNo">no</button>
+    </div>
+    <div id="interestedInRetinol" style="display: none;">
+      <p>Would you like retinol recommendations?</p>
+      <button id="recommendationsYes">yes</button>
+      <button id="recommendationsNo">no</button>
+    </div>
+    <div id="nextQuestion" style="display: none;"">
+      <p>How would you describe your skin?</p>
+    </div>
+
+    <!-- <div id="lastQuestion" style="display: none;"">
+      <p>What are your main skin care concerns?</p>
+    </div>
+
+    <div id="Question" style="display: none;"">
+      <p>What are your main skin care concerns</p>
+    </div> -->
+
     <script src="script.js"></script>
   </body>
 </html>
