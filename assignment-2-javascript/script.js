@@ -1,47 +1,5 @@
-//This JavaScript Assignment is creative. We will look for and mark:
-// 1.	Good code practices (e.g. comments, variable naming, formatting)
-// 2.	Creativity that is taken to implement the answer
-// 3.	Using constructs taught in all JavaScript lessons
-// 4.	Effective use of coding constructs (correct location, choice makes sense)
-
-//Create a web app that takes input from the user and updates the web page based on the input.
-// The HTML and CSS should be simple but present. The primary focus is on JavaScript.
-
-//Use boolean values
-//and if..else statements to branch the logic of your program
-// 	Use a data structure like an array to store values
-// Use a loop or a while loop to reduce repetition
-//Use functions to make code reusable
-// Use console.log to display messages
-// ●	Use some HTML and CSS to create a basic website.
-// //   Use at least 4 different HTML tags and style at least 2 of them.
-// //   This does not need to look good! It is just a demo of what is covered.
-// Get input from the user on a web page
-// Make changes to the HTML using JavaScript
-// Make changes to the CSS using JavaScript
-// Use an event to trigger a change to a web page
-
-//
-//
-//
-// A WEBSITE THAT ALLOWS USERS TO FIGURE OUT THEIR SKIN TYPE, BY SELECTING FROM SEVERAL
-// OPTIONS. AFTER SELECTION, THE WEBSITE OFFERS TO MAKE A SKIN CARE REGIMEN, WHERE USERS
-// CAN CHOOSE WHAT ITEMS THEY WANT ADDED TO THEIR BASKET. DEPENDING ON THE ITEMS CHOSEN
-// THERE WILL BE A DIFFERENT TOTAL. THE WEBSITE HAS A SIMPLE STYLE WITH A
-// COUPLE OF CSS RULES AND A SIMPLE UI. AN ALERT FOR DISCOUNTS POPS US AT SOME POINT
-//
-//
-//Question 1 (32 marks)
-// A. Knowledge and demonstrated use of JavaScript (11 marks)
-// B. Knowledge and demonstrated use of HTML and CSS (12 marks)
-// C. Code readability, layout, and use of best practices (4 marks)
-// D. Creativity (5 marks)
-//
-//Questions 1 and 2
-//A. Git Hygiene (3 marks)
-
-let name;
-let age;
+let userName;
+let userAge;
 let skincareAnswers = [];
 let skincareRecommendations = [];
 let addToBasket = [];
@@ -51,12 +9,12 @@ let prices = [];
 
 // change title name
 document.getElementById("submitName").onclick = () => {
-  name = document.getElementById("yourName").value;
+  userName = document.getElementById("yourName").value;
   console.log(name);
   document.getElementById("quizName").textContent = `${name}'s SKIN CARE QUIZ`;
 };
 
-// enter button
+// be able to press enter after typing in name/age
 const submitEnter = (propertyId, submitId) => {
   document.getElementById(propertyId).addEventListener("keyup", (enter) => {
     if (enter.key === "Enter") {
@@ -69,15 +27,15 @@ submitEnter("yourName", "submitName");
 
 //log age to check for retinoid use and mature skin
 document.getElementById("submitAge").onclick = () => {
-  age = document.getElementById("yourAge").value;
-  console.log(age);
+  userAge = document.getElementById("yourAge").value;
+  console.log(userAge);
 
-  if (age >= 45) {
+  if (userAge >= 45) {
     skincareAnswers.push("mature skin");
     console.log(skincareAnswers);
   }
 
-  if (age >= 25) {
+  if (userAge >= 25) {
     document.getElementById("recommendRetinoid").style.display = "block";
   }
 };
@@ -151,6 +109,7 @@ document.getElementById("sensitive").onclick = () => {
 document.getElementById("submitConcerns").onclick = () => {
   const selectedConcerns = document.querySelectorAll(".concern:checked");
   document.getElementById("lastQuestion").textContent = "Noted✅";
+  alert("You have unlocked 10% off your skincare basket!🤩");
 
   for (let i = 0; i < selectedConcerns.length; i++) {
     skincareAnswers.push(selectedConcerns[i].value);
@@ -190,33 +149,25 @@ document.getElementById("submitConcerns").onclick = () => {
 
     addProduct("moisturising cleanser", 9);
     addProduct("rich moisturiser", 7);
-  }
-
-  if (isOily === true) {
+  } else if (isOily === true) {
     document.getElementById("recommendations").textContent =
       "oily skin cleanser + gel moisturiser";
 
     addProduct("oily skin cleanser", 8);
     addProduct("gel moisturiser", 6);
-  }
-
-  if (isCombination === true) {
+  } else if (isCombination === true) {
     document.getElementById("recommendations").textContent =
       "rebalancing cleanser + gel moisturiser";
 
     addProduct("rebalancing cleanser", 9);
     addProduct("gel moisturiser", 7);
-  }
-
-  if (isSensitive === true) {
+  } else if (isSensitive === true) {
     document.getElementById("recommendations").textContent =
       "oat cleanser + oat moisturiser";
 
     addProduct("oat cleanser", 8);
     addProduct("oat moisturiser", 9);
-  }
-
-  if (isNormal === true) {
+  } else if (isNormal === true) {
     document.getElementById("recommendations").textContent =
       "ordinary cleanser + moisturiser";
 
@@ -225,6 +176,8 @@ document.getElementById("submitConcerns").onclick = () => {
   }
 
   addProduct("SPF 50++", 9);
+
+  // add retinoid choices
 
   for (let i = 0; i < skincareRecommendations.length; i++) {
     if (skincareRecommendations[i] === "retinol") {
@@ -235,6 +188,8 @@ document.getElementById("submitConcerns").onclick = () => {
       document.getElementById("recommendations").textContent += " + retinal";
     }
   }
+
+  //add skin concern choices
 
   for (let i = 0; i < selectedConcerns.length; i++) {
     if (selectedConcerns[i].value === "acne") {
@@ -273,7 +228,7 @@ document.getElementById("submitConcerns").onclick = () => {
     }
   }
 
-  // total
+  // add up basket items
   let total = 0;
 
   for (let i = 0; i < prices.length; i++) {
@@ -295,7 +250,7 @@ document.getElementById("submitConcerns").onclick = () => {
   console.log(total);
 };
 
-//reveal results
+//reveal skincare quiz results
 
 document.getElementById("shareResults").onclick = () => {
   let result = "";
@@ -306,11 +261,3 @@ document.getElementById("shareResults").onclick = () => {
   document.getElementById("results").innerHTML = result;
   document.getElementById("recommendationPart").style.display = "block";
 };
-
-//..skin care concerns..//
-
-// for blackheads recommend pore strips
-// for barrier repair recommend extra cream
-// for rosacea recommend toner
-// for hyperpigmentation recommend vitamin c and azelaic acid
-// for eczema heavy duty cream
