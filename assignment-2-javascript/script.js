@@ -157,8 +157,7 @@ document.getElementById("submitConcerns").onclick = () => {
   }
   console.log(skincareAnswers);
 
-  // cleanser and mois†uriser recommendation based on skintype
-
+  // check if skin type is true
   let isDry = false;
   let isNormal = false;
   let isOily = false;
@@ -168,45 +167,71 @@ document.getElementById("submitConcerns").onclick = () => {
   for (let i = 0; i < skincareAnswers.length; i++) {
     if (skincareAnswers[i] === "dry skin type") {
       isDry = true;
-      document.getElementById("recommendations").textContent =
-        "Hydrating cleanser £9 and rich moisturiser £7";
-      addToBasket.push(" moisturising cleanser");
-      prices.push(9);
-      addToBasket.push("rich moisturiser");
-      prices.push(7);
     } else if (skincareAnswers[i] === "oily skin type") {
       isOily = true;
-      document.getElementById("recommendations").textContent =
-        "oily skin cleanser £8 and gel moisturiser £6";
-      addToBasket.push("oily skin cleanser");
-      prices.push(8);
-      addToBasket.push("gel moisturiser");
-      prices.push(6);
     } else if (skincareAnswers[i] === "combination skin type") {
       isCombination = true;
-      document.getElementById("recommendations").textContent =
-        "rebalancing cleanser £9 and gel moisturiser £7";
-      addToBasket.push("rebalancing cleanser");
-      prices.push(9);
-      addToBasket.push("gel moisturiser");
-      prices.push(7);
     } else if (skincareAnswers[i] === "sensitive skin type") {
       isSensitive = true;
-      document.getElementById("recommendations").textContent =
-        "oat cleanser £8 and oat moisturiser £9";
-      addToBasket.push("oat cleanser");
-      prices.push(8);
-      addToBasket.push("oat moisturiser");
-      prices.push(9);
     } else if (skincareAnswers[i] === "normal skin type") {
       isNormal = true;
-      document.getElementById("recommendations").textContent =
-        "ordinary cleanser £6 and moisturiser £5";
-      addToBasket.push("ordinary cleanser");
-      prices.push(6);
-      addToBasket.push("ordinary moisturiser");
-      prices.push(5);
     }
+  }
+
+  // if skintype is true these are cleanser and moisturiser recommendations
+  if (isDry === true) {
+    document.getElementById("recommendations").textContent =
+      "hydrating cleanser and rich moisturiser";
+
+    addToBasket.push(" moisturising cleanser");
+    prices.push(9);
+
+    addToBasket.push("rich moisturiser");
+    prices.push(7);
+  }
+
+  if (isOily === true) {
+    document.getElementById("recommendations").textContent =
+      "oily skin cleanser and gel moisturiser";
+
+    addToBasket.push("oily skin cleanser");
+    prices.push(8);
+
+    addToBasket.push("gel moisturiser");
+    prices.push(6);
+  }
+
+  if (isCombination === true) {
+    document.getElementById("recommendations").textContent =
+      "rebalancing cleanser and gel moisturiser";
+
+    addToBasket.push("rebalancing cleanser");
+    prices.push(9);
+
+    addToBasket.push("gel moisturiser");
+    prices.push(7);
+  }
+
+  if (isSensitive === true) {
+    document.getElementById("recommendations").textContent =
+      "oat cleanser and oat moisturiser";
+
+    addToBasket.push("oat cleanser");
+    prices.push(8);
+
+    addToBasket.push("oat moisturiser");
+    prices.push(9);
+  }
+
+  if (isNormal === true) {
+    document.getElementById("recommendations").textContent =
+      "ordinary cleanser and moisturiser";
+
+    addToBasket.push("ordinary cleanser");
+    prices.push(6);
+
+    addToBasket.push("ordinary moisturiser");
+    prices.push(5);
   }
 
   addToBasket.push("SPF 50++");
@@ -246,11 +271,6 @@ document.getElementById("shareResults").onclick = () => {
   document.getElementById("showBasket").style.display = "block";
 };
 
-document.getElementById("showBasket").onclick = () => {
-  document.getElementById("showBasketRecommendations").textContent =
-    "Here are your recommendations based on your results:";
-};
-
 //retinol, retinal or none
 
 //everyone gets an SPF
@@ -262,3 +282,4 @@ document.getElementById("showBasket").onclick = () => {
 // for rosacea recommend toner
 // for hyperpigmentation recommend vitamin c and azelaic acid
 // for excema heavy duty cream
+
