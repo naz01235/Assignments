@@ -39,7 +39,7 @@
 //
 //Questions 1 and 2
 //A. Git Hygiene (3 marks)
-if (document.getElementById("submitName")){
+
 let name;
 let age;
 let skincareAnswers = [];
@@ -166,13 +166,12 @@ document.getElementById("shareResults").onclick = () => {
   }
   document.getElementById("results").innerHTML = result;
 };
-};
-// BASKET PAGE
-if (document.getElementById("showBasket")) {
 
 document.getElementById("showBasket").textContent = "Here are your recommendations based on your results!";
 
-}
+
+
+
 //reveal results again with recommendations
 
 // budget: low or high
