@@ -182,7 +182,7 @@ document.getElementById("submitConcerns").onclick = () => {
       prices.push(8);
       addToBasket.push("gel moisturiser");
       prices.push(6);
-    } else if (skincareAnswers[i] === "combinationskin type") {
+    } else if (skincareAnswers[i] === "combination skin type") {
       isCombination = true;
       document.getElementById("recommendations").textContent =
         "rebalancing cleanser £9 and gel moisturiser £7";
@@ -209,6 +209,9 @@ document.getElementById("submitConcerns").onclick = () => {
     }
   }
 
+  addToBasket.push("SPF 50++");
+  prices.push(9);
+
   // total
   let total = 0;
 
@@ -217,6 +220,13 @@ document.getElementById("submitConcerns").onclick = () => {
     console.log(total);
   }
 
+  let basketTotal = "";
+
+  for (let i = 0; i < addToBasket.length; i++) {
+    basketTotal += "--£" + prices[i] + "--  " + addToBasket[i] + "<br>";
+  }
+
+  document.getElementById("basketItems").innerHTML = basketTotal;
   document.getElementById("total").textContent = "Total: £" + total;
 
   console.log(addToBasket);
@@ -233,6 +243,7 @@ document.getElementById("shareResults").onclick = () => {
     result += skincareAnswers[i] + "<br>";
   }
   document.getElementById("results").innerHTML = result;
+  document.getElementById("showBasket").style.display = "block";
 };
 
 document.getElementById("showBasket").onclick = () => {
