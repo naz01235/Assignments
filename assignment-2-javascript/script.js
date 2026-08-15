@@ -181,7 +181,7 @@ document.getElementById("submitConcerns").onclick = () => {
   // if skintype is true these are cleanser and moisturiser recommendations
   if (isDry === true) {
     document.getElementById("recommendations").textContent =
-      "hydrating cleanser and rich moisturiser";
+      "hydrating cleanser + rich moisturiser";
 
     addToBasket.push(" moisturising cleanser");
     prices.push(9);
@@ -192,7 +192,7 @@ document.getElementById("submitConcerns").onclick = () => {
 
   if (isOily === true) {
     document.getElementById("recommendations").textContent =
-      "oily skin cleanser and gel moisturiser";
+      "oily skin cleanser + gel moisturiser";
 
     addToBasket.push("oily skin cleanser");
     prices.push(8);
@@ -203,7 +203,7 @@ document.getElementById("submitConcerns").onclick = () => {
 
   if (isCombination === true) {
     document.getElementById("recommendations").textContent =
-      "rebalancing cleanser and gel moisturiser";
+      "rebalancing cleanser + gel moisturiser";
 
     addToBasket.push("rebalancing cleanser");
     prices.push(9);
@@ -214,7 +214,7 @@ document.getElementById("submitConcerns").onclick = () => {
 
   if (isSensitive === true) {
     document.getElementById("recommendations").textContent =
-      "oat cleanser and oat moisturiser";
+      "oat cleanser + oat moisturiser";
 
     addToBasket.push("oat cleanser");
     prices.push(8);
@@ -225,7 +225,7 @@ document.getElementById("submitConcerns").onclick = () => {
 
   if (isNormal === true) {
     document.getElementById("recommendations").textContent =
-      "ordinary cleanser and moisturiser";
+      "ordinary cleanser + moisturiser";
 
     addToBasket.push("ordinary cleanser");
     prices.push(6);
@@ -241,9 +241,11 @@ document.getElementById("submitConcerns").onclick = () => {
     if (skincareRecommendations[i] === "retinol") {
       addToBasket.push("retinol");
       prices.push(14);
+      document.getElementById("recommendations").textContent += " + retinol";
     } else if (skincareRecommendations[i] === "retinal") {
       addToBasket.push("retinal");
       prices.push(19);
+      document.getElementById("recommendations").textContent += " + retinal";
     }
   }
 
@@ -251,30 +253,43 @@ document.getElementById("submitConcerns").onclick = () => {
     if (selectedConcerns[i].value === "acne") {
       addToBasket.push("acne cream");
       prices.push(14);
+      document.getElementById("recommendations").textContent += " + acne cream";
     }
     if (selectedConcerns[i].value === "rosacea") {
       addToBasket.push("soothing toner");
       prices.push(9);
+      document.getElementById("recommendations").textContent +=
+        " + soothing toner";
     }
     if (selectedConcerns[i].value === "eczema") {
       addToBasket.push("emollient cream");
       prices.push(6);
+      document.getElementById("recommendations").textContent +=
+        " + emollient cream";
     }
     if (selectedConcerns[i].value === "aging") {
       addToBasket.push("firming serum");
       prices.push(12);
+      document.getElementById("recommendations").textContent +=
+        " + firming serum";
     }
     if (selectedConcerns[i].value === "hyperpigmentation") {
       addToBasket.push("azelaic acid");
       prices.push(9);
+      document.getElementById("recommendations").textContent +=
+        " + azelaic acid";
     }
     if (selectedConcerns[i].value === "blackheads") {
       addToBasket.push("pore strips");
       prices.push(7);
+      document.getElementById("recommendations").textContent +=
+        " + pore strips";
     }
     if (selectedConcerns[i].value === "barrier repair") {
       addToBasket.push("barrier repair cream");
       prices.push(8);
+      document.getElementById("recommendations").textContent +=
+        " + barrier repair cream";
     }
   }
 
