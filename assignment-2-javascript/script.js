@@ -178,116 +178,96 @@ document.getElementById("submitConcerns").onclick = () => {
     }
   }
 
+  const addProduct = (product, price) => {
+    addToBasket.push(product);
+    prices.push(price);
+  };
+
   // if skintype is true these are cleanser and moisturiser recommendations
   if (isDry === true) {
     document.getElementById("recommendations").textContent =
       "hydrating cleanser + rich moisturiser";
 
-    addToBasket.push(" moisturising cleanser");
-    prices.push(9);
-
-    addToBasket.push("rich moisturiser");
-    prices.push(7);
+    addProduct("moisturising cleanser", 9);
+    addProduct("rich moisturiser", 7);
   }
 
   if (isOily === true) {
     document.getElementById("recommendations").textContent =
       "oily skin cleanser + gel moisturiser";
 
-    addToBasket.push("oily skin cleanser");
-    prices.push(8);
-
-    addToBasket.push("gel moisturiser");
-    prices.push(6);
+    addProduct("oily skin cleanser", 8);
+    addProduct("gel moisturiser", 6);
   }
 
   if (isCombination === true) {
     document.getElementById("recommendations").textContent =
       "rebalancing cleanser + gel moisturiser";
 
-    addToBasket.push("rebalancing cleanser");
-    prices.push(9);
-
-    addToBasket.push("gel moisturiser");
-    prices.push(7);
+    addProduct("rebalancing cleanser", 9);
+    addProduct("gel moisturiser", 7);
   }
 
   if (isSensitive === true) {
     document.getElementById("recommendations").textContent =
       "oat cleanser + oat moisturiser";
 
-    addToBasket.push("oat cleanser");
-    prices.push(8);
-
-    addToBasket.push("oat moisturiser");
-    prices.push(9);
+    addProduct("oat cleanser", 8);
+    addProduct("oat moisturiser", 9);
   }
 
   if (isNormal === true) {
     document.getElementById("recommendations").textContent =
       "ordinary cleanser + moisturiser";
 
-    addToBasket.push("ordinary cleanser");
-    prices.push(6);
-
-    addToBasket.push("ordinary moisturiser");
-    prices.push(5);
+    addProduct("ordinary cleanser", 9);
+    addProduct("ordinary moisturiser", 5);
   }
 
-  addToBasket.push("SPF 50++");
-  prices.push(9);
+  addProduct("SPF 50++", 9);
 
   for (let i = 0; i < skincareRecommendations.length; i++) {
     if (skincareRecommendations[i] === "retinol") {
-      addToBasket.push("retinol");
-      prices.push(14);
+      addProduct("retinol", 14);
       document.getElementById("recommendations").textContent += " + retinol";
     } else if (skincareRecommendations[i] === "retinal") {
-      addToBasket.push("retinal");
-      prices.push(19);
+      addProduct("retinal", 19);
       document.getElementById("recommendations").textContent += " + retinal";
     }
   }
 
   for (let i = 0; i < selectedConcerns.length; i++) {
     if (selectedConcerns[i].value === "acne") {
-      addToBasket.push("acne cream");
-      prices.push(14);
+      addProduct("acne cream", 14);
       document.getElementById("recommendations").textContent += " + acne cream";
     }
     if (selectedConcerns[i].value === "rosacea") {
-      addToBasket.push("soothing toner");
-      prices.push(9);
+      addProduct("soothing toner", 9);
       document.getElementById("recommendations").textContent +=
         " + soothing toner";
     }
     if (selectedConcerns[i].value === "eczema") {
-      addToBasket.push("emollient cream");
-      prices.push(6);
+      addProduct("emollient cream", 6);
       document.getElementById("recommendations").textContent +=
         " + emollient cream";
     }
     if (selectedConcerns[i].value === "aging") {
-      addToBasket.push("firming serum");
-      prices.push(12);
+      addProduct("firming serum", 12);
       document.getElementById("recommendations").textContent +=
         " + firming serum";
     }
     if (selectedConcerns[i].value === "hyperpigmentation") {
-      addToBasket.push("azelaic acid");
-      prices.push(9);
+      addProduct("azelaic acid", 9);
       document.getElementById("recommendations").textContent +=
         " + azelaic acid";
     }
     if (selectedConcerns[i].value === "blackheads") {
-      addToBasket.push("pore strips");
-      prices.push(7);
+      addProduct("pore strips", 7);
       document.getElementById("recommendations").textContent +=
         " + pore strips";
     }
     if (selectedConcerns[i].value === "barrier repair") {
-      addToBasket.push("barrier repair cream");
-      prices.push(8);
+      addProduct("barrier repair cream", 8);
       document.getElementById("recommendations").textContent +=
         " + barrier repair cream";
     }
