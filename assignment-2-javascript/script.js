@@ -237,6 +237,16 @@ document.getElementById("submitConcerns").onclick = () => {
   addToBasket.push("SPF 50++");
   prices.push(9);
 
+  for (let i = 0; i < skincareRecommendations.length; i++) {
+    if (skincareRecommendations[i] === "retinol") {
+      addToBasket.push("retinol");
+      prices.push(14);
+    } else if (skincareRecommendations[i] === "retinal") {
+      addToBasket.push("retinal");
+      prices.push(19);
+    }
+  }
+
   // total
   let total = 0;
 
@@ -271,15 +281,10 @@ document.getElementById("shareResults").onclick = () => {
   document.getElementById("showBasket").style.display = "block";
 };
 
-//retinol, retinal or none
-
-//everyone gets an SPF
-
 //..skin care concerns..//
 
 // for blackheads recommend pore strips
 // for barrier repair recommend extra cream
 // for rosacea recommend toner
 // for hyperpigmentation recommend vitamin c and azelaic acid
-// for excema heavy duty cream
-
+// for eczema heavy duty cream
