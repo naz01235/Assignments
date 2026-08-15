@@ -247,6 +247,37 @@ document.getElementById("submitConcerns").onclick = () => {
     }
   }
 
+  for (let i = 0; i < selectedConcerns.length; i++) {
+    if (selectedConcerns[i].value === "acne") {
+      addToBasket.push("acne cream");
+      prices.push(14);
+    }
+    if (selectedConcerns[i].value === "rosacea") {
+      addToBasket.push("soothing toner");
+      prices.push(9);
+    }
+    if (selectedConcerns[i].value === "eczema") {
+      addToBasket.push("emollient cream");
+      prices.push(6);
+    }
+    if (selectedConcerns[i].value === "aging") {
+      addToBasket.push("firming serum");
+      prices.push(12);
+    }
+    if (selectedConcerns[i].value === "hyperpigmentation") {
+      addToBasket.push("azelaic acid");
+      prices.push(9);
+    }
+    if (selectedConcerns[i].value === "blackheads") {
+      addToBasket.push("pore strips");
+      prices.push(7);
+    }
+    if (selectedConcerns[i].value === "barrier repair") {
+      addToBasket.push("barrier repair cream");
+      prices.push(8);
+    }
+  }
+
   // total
   let total = 0;
 
