@@ -304,7 +304,7 @@ document.getElementById("shareResults").onclick = () => {
     result += skincareAnswers[i] + "<br>";
   }
   document.getElementById("results").innerHTML = result;
-  document.getElementById("showBasket").style.display = "block";
+  document.getElementById("recommendationPart").style.display = "block";
 };
 
 //..skin care concerns..//
