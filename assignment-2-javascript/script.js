@@ -7,8 +7,8 @@
 //Create a web app that takes input from the user and updates the web page based on the input.
 // The HTML and CSS should be simple but present. The primary focus is on JavaScript.
 
-// ●	Use boolean values
-// ●    and if..else statements to branch the logic of your program
+//Use boolean values
+//and if..else statements to branch the logic of your program
 // 	Use a data structure like an array to store values
 // Use a loop or a while loop to reduce repetition
 //Use functions to make code reusable
@@ -44,6 +44,8 @@ let name;
 let age;
 let skincareAnswers = [];
 let skincareRecommendations = [];
+let addToBasket = [];
+let prices = [];
 
 //QUIZ PAGE
 
@@ -154,6 +156,72 @@ document.getElementById("submitConcerns").onclick = () => {
     skincareAnswers.push(selectedConcerns[i].value);
   }
   console.log(skincareAnswers);
+
+  // cleanser and mois†uriser recommendation based on skintype
+
+  let isDry = false;
+  let isNormal = false;
+  let isOily = false;
+  let isCombination = false;
+  let isSensitive = false;
+
+  for (let i = 0; i < skincareAnswers.length; i++) {
+    if (skincareAnswers[i] === "dry skin type") {
+      isDry = true;
+      document.getElementById("recommendations").textContent =
+        "Hydrating cleanser £9 and rich moisturiser £7";
+      addToBasket.push(" moisturising cleanser");
+      prices.push(9);
+      addToBasket.push("rich moisturiser");
+      prices.push(7);
+    } else if (skincareAnswers[i] === "oily skin type") {
+      isOily = true;
+      document.getElementById("recommendations").textContent =
+        "oily skin cleanser £8 and gel moisturiser £6";
+      addToBasket.push("oily skin cleanser");
+      prices.push(8);
+      addToBasket.push("gel moisturiser");
+      prices.push(6);
+    } else if (skincareAnswers[i] === "combinationskin type") {
+      isCombination = true;
+      document.getElementById("recommendations").textContent =
+        "rebalancing cleanser £9 and gel moisturiser £7";
+      addToBasket.push("rebalancing cleanser");
+      prices.push(9);
+      addToBasket.push("gel moisturiser");
+      prices.push(7);
+    } else if (skincareAnswers[i] === "sensitive skin type") {
+      isSensitive = true;
+      document.getElementById("recommendations").textContent =
+        "oat cleanser £8 and oat moisturiser £9";
+      addToBasket.push("oat cleanser");
+      prices.push(8);
+      addToBasket.push("oat moisturiser");
+      prices.push(9);
+    } else if (skincareAnswers[i] === "normal skin type") {
+      isNormal = true;
+      document.getElementById("recommendations").textContent =
+        "ordinary cleanser £6 and moisturiser £5";
+      addToBasket.push("ordinary cleanser");
+      prices.push(6);
+      addToBasket.push("ordinary moisturiser");
+      prices.push(5);
+    }
+  }
+
+  // total
+  let total = 0;
+
+  for (let i = 0; i < prices.length; i++) {
+    total += prices[i];
+    console.log(total);
+  }
+
+  document.getElementById("total").textContent = "Total: £" + total;
+
+  console.log(addToBasket);
+  console.log(prices);
+  console.log(total);
 };
 
 //reveal results
@@ -167,21 +235,10 @@ document.getElementById("shareResults").onclick = () => {
   document.getElementById("results").innerHTML = result;
 };
 
-document.getElementById("showBasket").textContent = "Here are your recommendations based on your results!";
-
-
-
-
-//reveal results again with recommendations
-
-// budget: low or high
-
-// moisturiser + cleanser
-//if skintype dry
-//if skintype oily
-//if skintype combination
-//if skintype sensitive
-//if skintype normal
+document.getElementById("showBasket").onclick = () => {
+  document.getElementById("showBasketRecommendations").textContent =
+    "Here are your recommendations based on your results:";
+};
 
 //retinol, retinal or none
 
