@@ -233,6 +233,7 @@ document.getElementById("submitConcerns").onclick = () => {
   // add up basket items
 
   let basketTotal = "";
+  total = 0;
 
   for (let i = 0; i < productPrices.length; i++) {
     total += Number(productPrices[i]);
@@ -262,9 +263,20 @@ document.getElementById("shareResults").onclick = () => {
   document.getElementById("results").innerHTML = result;
   document.getElementById("recommendationPart").style.display = "block";
 
+  // apply discount
+
   let discount = total / 10;
+  let totalWithDiscount = total - discount;
+
   console.log(discount);
+  console.log(totalWithDiscount);
+
   document.getElementById("discount").innerHTML =
-    "Your discount is £" + discount.toFixed(2);
+    "Your 10% discount is £" + discount.toFixed(2);
+
+  document.getElementById("newTotal").innerHTML =
+    "Your updated total is £" + totalWithDiscount.toFixed(2);
+  ("");
+
   document.getElementById("discount").style.display = "block";
 };
