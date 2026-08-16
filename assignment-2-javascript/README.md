@@ -6,10 +6,10 @@
 
 #### These are my files:
 
-[index.html](<>)
-[quiz.html](<>)
-[script.js](<>)
-[style.css](<>)
+[index.html](assignment-2-javascript/index.html)
+[quiz.html](assignment-2-javascript/quiz.html)
+[script.js](assignment-2-javascript/script.js)
+[style.css](assignment-2-javascript/style.css)
 
 ## Question 2.
 
@@ -58,7 +58,12 @@ When we log it on the console it returns "[ 'Software Engineering', ' Full Stack
 ### 2.2
 
 - Define object methods
+
+Objects are data structures that store information using key value pairs and methods define what they can do.
+
 - Using the topic of “Programming Languages”, create a new object and object methods.
+
+This is displayed in [my assignmentpart2.js](assignment-2-javascript/assignmentpart2.js) file.
 
 ### 2.3
 
