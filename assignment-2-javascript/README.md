@@ -59,7 +59,7 @@ When we log it on the console it returns "[ 'Software Engineering', ' Full Stack
 
 - Define object methods
 
-Objects are data structures that store information using key value pairs and methods define what they can do.
+Objects are data structures that store information using key value pairs and methods define what they can do. An object method is a function stored as a property of an object which means it can access and manipulate the object's data
 
 - Using the topic of “Programming Languages”, create a new object and object methods.
 
@@ -75,8 +75,7 @@ This event gets triggered when the user moves their mouse pointer over a specifi
 
 _.onclick_
 
-This event gets triggered when the user moves their mouse pointer over a specific element on a webpage and uses their mouse to click it
-
+This event gets triggered when the user uses their mouse to click a specific element on a webpage
 _keyup_
 
 This event is triggered by the user letting go of a keyboard key after pressing it
