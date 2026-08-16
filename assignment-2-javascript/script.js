@@ -276,7 +276,7 @@ document.getElementById("shareResults").onclick = () => {
 
   document.getElementById("newTotal").innerHTML =
     "Your updated total is £" + totalWithDiscount.toFixed(2);
-  ("");
 
   document.getElementById("discount").style.display = "block";
+  document.getElementById("discount").style.color = "hotpink";
 };
