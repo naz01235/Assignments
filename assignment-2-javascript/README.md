@@ -31,7 +31,7 @@ The .shift() method is used to remove the first item of an array.
 
 If we have an array named CFGdegree with the two streams Software Engineering and Data Analytics
 
-`const CFGdegree = ["Software Engineering", "Data Analytics"];``
+`const CFGdegree = ["Software Engineering", "Data Analytics"];`
 
 We can add "Full Stack" to it using the .unshift() method. For example:
 
