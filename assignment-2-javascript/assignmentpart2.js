@@ -2,7 +2,7 @@
 
 //unshift
 
-CFGdegree = ["Software Engineering", "Data Analytics"];
+const CFGdegree = ["Software Engineering", "Data Analytics"];
 console.log(CFGdegree);
 CFGdegree.unshift("Full Stack");
 console.log(CFGdegree);

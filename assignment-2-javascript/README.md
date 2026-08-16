@@ -13,7 +13,7 @@
 
 ## Question 2.
 
-I have also created an [assignmentpart2.js](<>) file to demonstrate my understanding
+I have also created an [assignmentpart2.js](assignment-2-javascript/assignmentpart2.js) file to demonstrate my understanding
 
 ### 2.1
 
@@ -25,13 +25,13 @@ The .unshift() method is used to add items to the beginning of the array. You ca
 
 The .shift() method is used to remove the first item of an array.
 
-.split() method is used to divide a string into a list of items based on the seperator of your choice. It does not change the original string.
+.split() method is used to divide a string into an array of substrings, based on the separator of your choice. It does not change the original string.
 
 - Using the topic of “CFGdegree”, provide an example of unshift(), shift() and split(). (E.g.The theme could be the different CFGdegree streams.)
 
 If we have an array named CFGdegree with the two streams Software Engineering and Data Analytics
 
-`CFGdegree = ["Software Engineering", "Data Analytics"];``
+`const CFGdegree = ["Software Engineering", "Data Analytics"];``
 
 We can add "Full Stack" to it using the .unshift() method. For example:
 
@@ -69,13 +69,13 @@ This is displayed in [my assignmentpart2.js](assignment-2-javascript/assignmentp
 
 - Explain the onmouseover event
 
-This event gets triggered when the user hovers their mouse pointer over a specific element on a webpage
+This event gets triggered when the user moves their mouse pointer over a specific element on a webpage
 
 - Explain two other DOM events of your choosing
 
 _.onclick_
 
-This event gets triggered when the user hovers their mouse pointer over a specific element on a webpage and uses their mouse to click it
+This event gets triggered when the user moves their mouse pointer over a specific element on a webpage and uses their mouse to click it
 
 _keyup_
 
