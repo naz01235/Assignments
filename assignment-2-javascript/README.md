@@ -7,7 +7,7 @@
 #### These are my files:
 
 [index.html](https://github.com/naz01235/CFG-Assignments/blob/71d7b5804c422acc44055ef21847f72fcea03df3/assignment-2-javascript/index.html)
-[quiz.html]([assignment-2-javascript/quiz.html](https://github.com/naz01235/CFG-Assignments/blob/71d7b5804c422acc44055ef21847f72fcea03df3/assignment-2-javascript/quiz.html))
+[quiz.html]((https://github.com/naz01235/CFG-Assignments/blob/71d7b5804c422acc44055ef21847f72fcea03df3/assignment-2-javascript/quiz.html))
 [script.js](https://github.com/naz01235/CFG-Assignments/blob/71d7b5804c422acc44055ef21847f72fcea03df3/assignment-2-javascript/script.js)
 [style.css](https://github.com/naz01235/CFG-Assignments/blob/71d7b5804c422acc44055ef21847f72fcea03df3/assignment-2-javascript/style.css)
 
@@ -63,7 +63,7 @@ Objects are data structures that store information using key value pairs and met
 
 - Using the topic of “Programming Languages”, create a new object and object methods.
 
-This is displayed in [my assignmentpart2.js]([assignment-2-javascript/assignmentpart2.js](https://github.com/naz01235/CFG-Assignments/blob/3b598af7b388647e4590549cc5148576aa1746f0/assignment-2-javascript/assignmentpart2.js) file.
+This is displayed in [my assignmentpart2.js](https://github.com/naz01235/CFG-Assignments/blob/3b598af7b388647e4590549cc5148576aa1746f0/assignment-2-javascript/assignmentpart2.js) file.
 
 ### 2.3
 
