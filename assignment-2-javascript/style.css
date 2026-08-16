@@ -32,6 +32,7 @@ input[type="checkbox"] {
   width: 15px;
   height: 15px;
   border-color: rgb(120, 103, 181);
+  cursor: pointer;
 }
 
 input {

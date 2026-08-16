@@ -110,7 +110,7 @@ document.getElementById("sensitive").onclick = () => {
 // collect all skin care concerns
 document.getElementById("submitConcerns").onclick = () => {
   const selectedConcerns = document.querySelectorAll(".concern:checked");
-  document.getElementById("lastQuestion").textContent = "Noted✅";
+  document.getElementById("lastQuestion").textContent = "Noted ✅";
   alert("You have unlocked 10% off your skincare basket!🤩");
 
   for (let i = 0; i < selectedConcerns.length; i++) {

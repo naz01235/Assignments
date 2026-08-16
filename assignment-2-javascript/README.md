@@ -1,0 +1,66 @@
+# Assignment 2 - Javascript
+
+## Question 1.
+
+### Custom skin care routine with recommended items put in a basket, total added with discount included!
+
+#### These are my files:
+
+[index.html](<>)
+[quiz.html](<>)
+[script.js](<>)
+[style.css](<>)
+
+## Question 2.
+
+I have also created an [assignmentpart2.js](<>) file to demonstrate my understanding
+
+### 2.1
+
+- Define unshift(), shift() and split()
+
+unshift(), shift() and split() are all methods used to update arrays.
+
+The .unshift() method is used to add items to the beginning of the array. You can add as many items as you want.
+
+The .shift() method is used to remove the first item of an array from it.
+
+.split() method is used to divide a string into a list of items based on the seperator of you choice, given it is already used in the string. It does not change the original string.
+
+- Using the topic of “CFGdegree”, provide an example of unshift(), shift() and split(). (E.g.The theme could be the different CFGdegree streams.)
+
+If we have an array named CFGdegree with the two streams Software Engineering and Data Analytics
+
+`CFGdegree = ["Software Engineering", "Data Analytics"];``
+
+We can add "Full Stack" to it using the .unshift() method. For example:
+
+`CFGdegree.unshift("Full Stack");`
+
+We can check this using console.log before and after to see it update.
+
+Next, we can use the .shift() method to remove the first item, which has now been updated to "Full Stack" from the CFGdegree array:
+
+`CFGdegree.shift()`
+
+This will leave us with the original array!
+
+Moving onto .split, if we start with the string, and log the string on the console:
+
+`let cfgDegree = "Software Engineering, Full Stack, and Data Analytics`
+
+We are able to see "Software Engineering, Full Stack, and Data Analytics". When applying the .split () method we must use a seperator that already exists within the string. For example:
+
+`const newArray = cfgDegree.split(",");`
+
+When we log it on the console it returns "[ 'Sofware Engineering', ' Full Stack', ' and Data Analytics' ]"
+
+### 2.2
+
+- Define object methods
+- Using the topic of “Programming Languages”, create a new object and object methods.
+
+### 2.3
+
+- Explain the onmouseover event
+- Explain two other DOM events of your choosing
