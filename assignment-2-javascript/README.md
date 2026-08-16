@@ -19,11 +19,11 @@ I have also created an [assignmentpart2.js](<>) file to demonstrate my understan
 
 - Define unshift(), shift() and split()
 
-unshift(), shift() and split() are all methods used to manipulate arrays and strings.
+unshift(), shift() are methods used to manipulate arrays where as the split() method is used to manipulate strings.
 
 The .unshift() method is used to add items to the beginning of the array. You can add as many items as you want.
 
-The .shift() method is used to remove the first item of an array from it.
+The .shift() method is used to remove the first item of an array.
 
 .split() method is used to divide a string into a list of items based on the seperator of your choice. It does not change the original string.
 
@@ -68,4 +68,15 @@ This is displayed in [my assignmentpart2.js](assignment-2-javascript/assignmentp
 ### 2.3
 
 - Explain the onmouseover event
+
+This event gets triggered when the user hovers their mouse pointer over a specific element on a webpage
+
 - Explain two other DOM events of your choosing
+
+_.onclick_
+
+This event gets triggered when the user hovers their mouse pointer over a specific element on a webpage and uses their mouse to click it
+
+_keyup_
+
+This event is triggered by the user letting go of a keyboard key after pressing it
