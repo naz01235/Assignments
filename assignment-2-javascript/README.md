@@ -45,7 +45,7 @@ Next, we can use the .shift() method to remove the first item, which has now bee
 
 This will leave us with the original array! "[ 'Software Engineering', 'Data Analytics' ]"
 
-Moving onto .split, if we start with the string, and log the string on the console:
+Moving onto .split(), if we start with the string, and log the string on the console:
 
 `let cfgDegree = "Software Engineering, Full Stack, and Data Analytics"`
 
