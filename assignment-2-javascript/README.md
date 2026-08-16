@@ -19,13 +19,13 @@ I have also created an [assignmentpart2.js](<>) file to demonstrate my understan
 
 - Define unshift(), shift() and split()
 
-unshift(), shift() and split() are all methods used to update arrays.
+unshift(), shift() and split() are all methods used to manipulate arrays and strings.
 
 The .unshift() method is used to add items to the beginning of the array. You can add as many items as you want.
 
 The .shift() method is used to remove the first item of an array from it.
 
-.split() method is used to divide a string into a list of items based on the seperator of you choice, given it is already used in the string. It does not change the original string.
+.split() method is used to divide a string into a list of items based on the seperator of your choice. It does not change the original string.
 
 - Using the topic of “CFGdegree”, provide an example of unshift(), shift() and split(). (E.g.The theme could be the different CFGdegree streams.)
 
@@ -37,23 +37,23 @@ We can add "Full Stack" to it using the .unshift() method. For example:
 
 `CFGdegree.unshift("Full Stack");`
 
-We can check this using console.log before and after to see it update.
+We can check this using console.log before and after to see it update to "[ 'Full Stack', 'Software Engineering', 'Data Analytics' ]"
 
 Next, we can use the .shift() method to remove the first item, which has now been updated to "Full Stack" from the CFGdegree array:
 
 `CFGdegree.shift()`
 
-This will leave us with the original array!
+This will leave us with the original array! "[ 'Software Engineering', 'Data Analytics' ]"
 
 Moving onto .split, if we start with the string, and log the string on the console:
 
-`let cfgDegree = "Software Engineering, Full Stack, and Data Analytics`
+`let cfgDegree = "Software Engineering, Full Stack, and Data Analytics"`
 
-We are able to see "Software Engineering, Full Stack, and Data Analytics". When applying the .split () method we must use a seperator that already exists within the string. For example:
+We are able to see "Software Engineering, Full Stack, and Data Analytics". When applying the .split () For example:
 
 `const newArray = cfgDegree.split(",");`
 
-When we log it on the console it returns "[ 'Sofware Engineering', ' Full Stack', ' and Data Analytics' ]"
+When we log it on the console it returns "[ 'Software Engineering', ' Full Stack', ' and Data Analytics' ]"
 
 ### 2.2
 

@@ -3,7 +3,7 @@
 //unshift
 
 CFGdegree = ["Software Engineering", "Data Analytics"];
-console.log (CFGdegree);
+console.log(CFGdegree);
 CFGdegree.unshift("Full Stack");
 console.log(CFGdegree);
 
@@ -14,9 +14,10 @@ console.log(CFGdegree);
 
 //.split
 
-let cfgDegree = "Sofware Engineering, Full Stack, and Data Analytics";
+let cfgDegree = "Software Engineering, Full Stack, and Data Analytics";
 console.log(cfgDegree);
 
 const newArray = cfgDegree.split(",");
 console.log(newArray);
 
+// Question 2.2
