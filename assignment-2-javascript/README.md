@@ -76,6 +76,7 @@ This event gets triggered when the user moves their mouse pointer over a specifi
 _.onclick_
 
 This event gets triggered when the user uses their mouse to click a specific element on a webpage
+
 _keyup_
 
 This event is triggered by the user letting go of a keyboard key after pressing it
