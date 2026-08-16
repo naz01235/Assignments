@@ -1,0 +1,55 @@
+body {
+  background: linear-gradient(to right, aquamarine, pink);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  text-align: center;
+  font-family: Didot, serif;
+  transform: scale(0.9, 0.9);
+}
+
+.navBar {
+  display: contents;
+}
+
+button {
+  background-image: linear-gradient(20deg, pink, aquamarine);
+  border-style: dashed;
+  border-color: rgb(190, 250, 254);
+  font-family: Didot, serif;
+  font-size: 20px;
+  margin: 20px;
+}
+
+button:hover {
+  background-image: linear-gradient(aquamarine, pink);
+  cursor: pointer;
+}
+
+input[type="checkbox"] {
+  accent-color: aquamarine;
+  width: 15px;
+  height: 15px;
+}
+
+input {
+  height: 20px;
+  margin: 10px;
+  margin-left: 30px;
+  font-family: Didot, serif;
+  font-size: 20px;
+}
+
+input[type="number"] {
+  height: 20px;
+  width: 50px;
+  text-align: center;
+}
+
+div {
+  background-image: linear-gradient(to left, aquamarine, pink);
+  margin: 20px;
+  border-width: 20px;
+  padding: 30px;
+  font-size: 20px;
+  transform: scale(0.9, 0.9);
+}

@@ -3,15 +3,17 @@ let userAge;
 let skincareAnswers = [];
 let skincareRecommendations = [];
 let addToBasket = [];
-let prices = [];
+let productPrices = [];
+let total = 0;
 
 //QUIZ PAGE
 
 // change title name
 document.getElementById("submitName").onclick = () => {
   userName = document.getElementById("yourName").value;
-  console.log(name);
-  document.getElementById("quizName").textContent = `${name}'s SKIN CARE QUIZ`;
+  console.log(userName);
+  document.getElementById("quizName").textContent =
+    `${userName}'s SKIN CARE QUIZ`;
 };
 
 // be able to press enter after typing in name/age
@@ -60,33 +62,33 @@ document.getElementById("retinoidNo").onclick = () => {
 document.getElementById("recommendationsYes").onclick = () => {
   skincareRecommendations.push("retinol");
   console.log(skincareRecommendations);
-  document.getElementById("interestedInRetinol").textContent = "Noted✅";
+  document.getElementById("interestedInRetinol").textContent = "Noted ✅";
 };
 
 // would not like retinol recommendations
 document.getElementById("recommendationsNo").onclick = () => {
-  document.getElementById("interestedInRetinol").textContent = "Noted✅";
+  document.getElementById("interestedInRetinol").textContent = "Noted ✅";
 };
 
 // want retinal
 document.getElementById("strongerYes").onclick = () => {
   skincareRecommendations.push("retinal");
   console.log(skincareRecommendations);
-  document.getElementById("usedRetinoid").textContent = "Noted✅";
+  document.getElementById("usedRetinoid").textContent = "Noted ✅";
 };
 
 // want retinol
 document.getElementById("strongerNo").onclick = () => {
   skincareRecommendations.push("retinol");
   console.log(skincareRecommendations);
-  document.getElementById("usedRetinoid").textContent = "Noted✅";
+  document.getElementById("usedRetinoid").textContent = "Noted ✅";
 };
 
 //select skin type
 const addSkinAnswer = (answer) => {
   skincareAnswers.push(answer);
   console.log(skincareAnswers);
-  document.getElementById("nextQuestion").textContent = "Noted✅";
+  document.getElementById("nextQuestion").textContent = "Noted ✅";
 };
 
 document.getElementById("dry").onclick = () => {
@@ -139,7 +141,7 @@ document.getElementById("submitConcerns").onclick = () => {
 
   const addProduct = (product, price) => {
     addToBasket.push(product);
-    prices.push(price);
+    productPrices.push(price);
   };
 
   // if skintype is true these are cleanser and moisturiser recommendations
@@ -229,25 +231,24 @@ document.getElementById("submitConcerns").onclick = () => {
   }
 
   // add up basket items
-  let total = 0;
-
-  for (let i = 0; i < prices.length; i++) {
-    total += prices[i];
-    console.log(total);
-  }
 
   let basketTotal = "";
 
+  for (let i = 0; i < productPrices.length; i++) {
+    total += Number(productPrices[i]);
+    console.log(total);
+  }
+
   for (let i = 0; i < addToBasket.length; i++) {
-    basketTotal += "--£" + prices[i] + "--  " + addToBasket[i] + "<br>";
+    basketTotal += "--£" + productPrices[i] + "--  " + addToBasket[i] + "<br>";
   }
 
   document.getElementById("basketItems").innerHTML = basketTotal;
   document.getElementById("total").textContent = "Total: £" + total;
 
   console.log(addToBasket);
-  console.log(prices);
-  console.log(total);
+  console.log(productPrices);
+  console.log(basketTotal);
 };
 
 //reveal skincare quiz results
@@ -260,4 +261,10 @@ document.getElementById("shareResults").onclick = () => {
   }
   document.getElementById("results").innerHTML = result;
   document.getElementById("recommendationPart").style.display = "block";
+
+  let discount = total / 10;
+  console.log(discount);
+  document.getElementById("discount").innerHTML =
+    "Your discount is £" + discount.toFixed(2);
+  document.getElementById("discount").style.display = "block";
 };

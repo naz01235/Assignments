@@ -7,7 +7,7 @@
     <title>MY SKINCARE REGIMEN</title>
   </head>
   <body>
-    <a href="index.html">
+    <a href="index.html" class="navBar">
       <button>Homepage</button>
     </a>
     <div>
@@ -38,7 +38,7 @@
       <button id="recommendationsNo">no</button>
     </div>
     <div id="nextQuestion">
-      <p>How does your skin feel 30 minutes after being wet and dried?</p>
+      <h2>How does your skin feel 30 minutes after being wet and dried?</h2>
       <button id="dry">feels tight or flaky</button>
       <button id="normal">feels comfortable and soft</button>
       <button id="oily">whole face feels greasy</button>
@@ -51,7 +51,7 @@
       </button>
     </div>
     <div id="lastQuestion">
-      <p>What are your main skin care concerns?</p>
+      <h2>What are your main skin care concerns?</h2>
       <label> <input type="checkbox" value="acne" class="concern" />acne</label>
       <label>
         <input type="checkbox" value="rosacea" class="concern" />rosacea</label
@@ -93,7 +93,8 @@
       <p id="recommendations">Your recommendations:</p>
       <p>everyone should use an SPF!</p>
       <p id="basketItems">Items in your basket:</p>
-      <h3 id="total">Your basket total:</h3>
+      <h2 id="total">Your basket total:</h2>
+      <h4 id="discount" style="display: none"></h4>
     </div>
     <script src="script.js"></script>
   </body>
