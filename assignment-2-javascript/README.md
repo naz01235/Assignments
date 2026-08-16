@@ -7,7 +7,7 @@
 #### These are my files:
 
 [index.html](https://github.com/naz01235/CFG-Assignments/blob/71d7b5804c422acc44055ef21847f72fcea03df3/assignment-2-javascript/index.html)
-[quiz.html]((https://github.com/naz01235/CFG-Assignments/blob/71d7b5804c422acc44055ef21847f72fcea03df3/assignment-2-javascript/quiz.html))
+[quiz.html](https://github.com/naz01235/CFG-Assignments/blob/71d7b5804c422acc44055ef21847f72fcea03df3/assignment-2-javascript/quiz.html))
 [script.js](https://github.com/naz01235/CFG-Assignments/blob/71d7b5804c422acc44055ef21847f72fcea03df3/assignment-2-javascript/script.js)
 [style.css](https://github.com/naz01235/CFG-Assignments/blob/71d7b5804c422acc44055ef21847f72fcea03df3/assignment-2-javascript/style.css)
 
