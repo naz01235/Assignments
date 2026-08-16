@@ -13,7 +13,7 @@
 
 ## Question 2.
 
-I have also created an [assignmentpart2.js]((https://github.com/naz01235/CFG-Assignments/blob/3b598af7b388647e4590549cc5148576aa1746f0/assignment-2-javascript/assignmentpart2.js) file to demonstrate my understanding
+I have also created an [assignmentpart2.js](https://github.com/naz01235/CFG-Assignments/blob/3b598af7b388647e4590549cc5148576aa1746f0/assignment-2-javascript/assignmentpart2.js) file to demonstrate my understanding
 
 ### 2.1
 
