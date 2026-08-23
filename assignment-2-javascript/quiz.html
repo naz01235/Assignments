@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>MY SKINCARE REGIMEN</title>
+  </head>
+  <body>
+    <a href="index.html" class="navBar">
+      <button>Homepage</button>
+    </a>
+    <div>
+      <h1 id="quizName">SKIN CARE QUIZ</h1>
+      <label> What is your name?</label>
+      <input id="yourName" />
+      <button id="submitName">submit</button>
+      <p></p>
+      <label> What is your age?</label>
+      <input id="yourAge" type="number" min="1" />
+      <button id="submitAge">submit</button>
+    </div>
+    <div id="recommendRetinoid" style="display: none">
+      <p>Have you ever used retinoids before?</p>
+      <label>
+        <button id="retinoidYes">yes</button>
+        <button id="retinoidNo">no</button>
+      </label>
+    </div>
+    <div id="usedRetinoid" style="display: none">
+      <p>Would you consider using something stronger, like retinal?</p>
+      <button id="strongerYes">yes</button>
+      <button id="strongerNo">no</button>
+    </div>
+    <div id="interestedInRetinol" style="display: none">
+      <p>Would you like retinol recommendations?</p>
+      <button id="recommendationsYes">yes</button>
+      <button id="recommendationsNo">no</button>
+    </div>
+    <div id="nextQuestion">
+      <h2>How does your skin feel 30 minutes after being wet and dried?</h2>
+      <button id="dry">feels tight or flaky</button>
+      <button id="normal">feels comfortable and soft</button>
+      <button id="oily">whole face feels greasy</button>
+      <button id="combination">
+        forehead, nose and chin feel greasy but cheeks feel comfortable and soft
+        or dry
+      </button>
+      <button id="sensitive">
+        stinging, burning or red blotches after using product
+      </button>
+    </div>
+    <div id="lastQuestion">
+      <h2>What are your main skin care concerns?</h2>
+      <label> <input type="checkbox" value="acne" class="concern" />acne</label>
+      <label>
+        <input type="checkbox" value="rosacea" class="concern" />rosacea</label
+      >
+      <label>
+        <input type="checkbox" value="eczema" class="concern" />eczema</label
+      >
+      <label>
+        <input type="checkbox" value="aging" class="concern" />aging</label
+      >
+      <label>
+        <input
+          type="checkbox"
+          value="hyperpigmentation"
+          class="concern"
+        />hyperpigmentation</label
+      >
+      <label>
+        <input
+          type="checkbox"
+          value="blackheads"
+          class="concern"
+        />blackheads</label
+      >
+      <label>
+        <input type="checkbox" value="barrier repair" class="concern" />barrier
+        repair</label
+      >
+      <button id="submitConcerns">Next</button>
+    </div>
+    <div>
+      <p></p>
+      <button id="shareResults">Share my results!</button>
+      <h1>Your skincare results and concerns:</h1>
+      <p id="results"></p>
+    </div>
+    <div id="recommendationPart" style="display: none">
+      <h2>Your recommendations!</h2>
+      <p id="recommendations">Your recommendations:</p>
+      <p>everyone should use an SPF!</p>
+      <p id="basketItems">Items in your basket:</p>
+      <h4 id="total">Your basket total:</h4>
+      <h3 id="discount" style="display: none"></h3>
+      <h1 id="newTotal"></h1>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
