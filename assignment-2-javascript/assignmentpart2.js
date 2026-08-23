@@ -43,7 +43,7 @@ const programmingLanguages = {
   },
 
   addAge(newAge) {
-    this.age += this.age + newAge;
+    this.age += newAge;
     return `I have grown older, now I am ${this.age}`;
   },
 
