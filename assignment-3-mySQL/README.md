@@ -1,4 +1,4 @@
-#Assignment 3 - SQL
+# Assignment 3 - SQL
 
 I have a boardgames and books café where customers can eat, drink, read or buy books and
 play or buy boardgames. Customers can only access the reading nook if they have purchased something
