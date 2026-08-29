@@ -21,7 +21,7 @@ As well as, write UPDATE queries to reduce product stock when an item is purchas
 I will have all id's which are also all primary keys to AUTO_INCREMENT. 
 I will use VARCHAR with various amounts for text data like names, emails, product names.
 I will use DECIMAL for prices and total and INT for id names, stock, number of players and available spaces.
- I will use constraints like NOT NULL, UNIQUE and CHECK, also.
+I will use constraints like NOT NULL, UNIQUE and CHECK, also.
 
 
 I will use aggregate functions like SUM, AVG, MIN and MAX to calculate statistics like total stock, average product price and the cheapest and expensive products.
