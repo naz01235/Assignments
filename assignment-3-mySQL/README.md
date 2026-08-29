@@ -35,4 +35,4 @@ I will create and use a stored procedure for my café's loyalty program, it will
 I will add a scenario where I will run all commands for someone coming in and ordering a drink, and booking a gaming session for four people.
 Their purchase would be recorded as an order and a gaming session which means the stock levels would change and their loyalty points would increase.
 If the customer also wanted to use the reading nook, the staff could use the database to check if they have already made a purchase.
-Staff could also use the database to monitor stock, view upcoming game sessions and check loyalty points. */
+Staff could also use the database to monitor stock, view upcoming game sessions and check loyalty points.
