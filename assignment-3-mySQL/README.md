@@ -11,7 +11,7 @@ The product id will link these tables to the product table, while the category i
 I will also make sure each table will have at least eight rows of mock data.
 
 I will use primary keys for unique id's and foreign keys to link tables with relationships together which in turn will help my café manage its products and sale and organise gaming sessions.
-By creating these tables I will normalise the database by separating the data into appropriate tables because it will ensure data is not duplicated and information will be stored appropriately.
+By creating these tables I will normalise the database by separating the data into appropriate tables because it will ensure data is not duplicated and information will be stored properly.
 For example, customer details will be stored in the customers table once rather than repeatedly with every order they make.
 
 I will write queries to add new customers, products, orders and gaming sessions.
