@@ -38,7 +38,10 @@ Their purchase would be recorded as an order and a gaming session which means th
 If the customer also wanted to use the reading nook, the staff could use the database to check if they have already made a purchase. 
 Staff could also use the database to monitor stock, view upcoming game sessions and check loyalty points. */
 
+
 -- CREATING DATABASE --
+
+DROP DATABASE IF EXISTS boardgames_books_cafe;
 
 CREATE DATABASE boardgames_books_cafe;
 USE boardgames_books_cafe;
@@ -89,7 +92,7 @@ CREATE TABLE gaming_sessions (
 	session_date DATE NOT NULL,
 	session_time TIME NOT NULL,
 	num_of_players INT NOT NULL,
-	price DECIMAL (10,2) NOT NULL,
+	price DECIMAL (10,2) NOT NULL, -- total price of gaming session
 	CHECK (num_of_players > 0),
 	CHECK (price >= 0)
 	);
@@ -176,8 +179,6 @@ VALUES
 ('Herd Mentality', 'Boardgame', 19.99, 2),
 ('Chess', 'Boardgame', 5.00,  3),
 ('Articulate', 'Boardgame', 18.00, 2);
-
-
 
 INSERT INTO orders 
 
