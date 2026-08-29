@@ -43,6 +43,8 @@ Staff could also use the database to monitor stock, view upcoming game sessions 
 CREATE DATABASE boardgames_books_cafe;
 USE boardgames_books_cafe;
 
+-- CREATING TABLES --
+
 CREATE TABLE customers (
 	customer_id INT AUTO_INCREMENT PRIMARY KEY,
 	first_name VARCHAR(250) NOT NULL,
