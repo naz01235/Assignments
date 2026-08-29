@@ -13,7 +13,7 @@ ORDER BY stock DESC;
 
 SELECT game_name,
 		session_date,
-		DAYNAME(session_date) as day_of_week,
+		DAYNAME(session_date) AS day_of_week,
 		session_time,
 		num_of_players,
 		price
@@ -35,11 +35,11 @@ ORDER BY gs.session_date ASC;
 -- What customers have bought overall, loyalty points and the date they bought it.
 
 SELECT
-	CONCAT (c.first_name, ' ', c.last_name) as full_name,
+	CONCAT (c.first_name, ' ', c.last_name) AS full_name,
 	c.loyalty_points,
-	p.name as product_name,
+	p.name AS product_name,
 	oi.quantity,
-	(p.price * oi.quantity) as item_total,
+	(p.price * oi.quantity) AS item_total,
 	o.order_date
 FROM customers c
 JOIN orders o 
@@ -59,10 +59,10 @@ ORDER BY stock ASC;
 
 -- Aggregate functions to check stock and prices
 
-SELECT SUM(stock) as total_stock,
-		AVG(price) as avg_product_price,
-		MIN(price) as cheapest_product,
-		MAX(price) as most_expensive_product
+SELECT SUM(stock) AS total_stock,
+		AVG(price) AS avg_product_price,
+		MIN(price) AS cheapest_product,
+		MAX(price) AS most_expensive_product
 FROM products;
 
 -- Check average price by product category
@@ -95,10 +95,10 @@ WHERE gaming_session_id = 9;
 DELETE FROM gaming_sessions
 WHERE gaming_session_id = 9;
 
--- Check if eligble for reading nook
+-- Check if eligible for reading nook
 
 SELECT DISTINCT
-	CONCAT (c.first_name, ' ', c.last_name) as full_name,
+	CONCAT (c.first_name, ' ', c.last_name) AS full_name,
 	'Eligible' AS reading_nook_access
 FROM customers c
 JOIN orders o
@@ -159,7 +159,7 @@ INSERT INTO order_items
 
 VALUES (10, 1, 1);
 
--- Abeda then books a gaming session for four people who are already members therefore she gains 7 loyalty points to be added later
+-- Abeda then books a gaming session for four people who are already members
 
 INSERT INTO gaming_sessions
 
@@ -181,18 +181,23 @@ VALUES
 (10, 4);
 
 
--- Purchase recorded as an order which means stock levels would change and loyalty points would increase
+-- Purchase recorded as an order which means stock levels would change 
+-- Loyalty points would increase from Abeda's £2.80 drink and £7 booking
+-- Loyalty points for others would increase by £7 also
 
 UPDATE products
 SET stock = stock - 1
 WHERE product_id = 1;
 
 CALL add_loyalty_points(1, 9.80);
+CALL add_loyalty_points(2, 7.00);
+CALL add_loyalty_points(3, 7.00);
+CALL add_loyalty_points(4, 7.00);
 
 -- Check if Abeda is eligible for reading nook
 
 SELECT DISTINCT
-	CONCAT (c.first_name, ' ', c.last_name) as full_name,
+	CONCAT (c.first_name, ' ', c.last_name) AS full_name,
 	'Eligible' AS reading_nook_access
 FROM customers c
 JOIN orders o
@@ -200,7 +205,7 @@ JOIN orders o
 WHERE o.order_date = '2026-08-29'
 ORDER BY full_name ASC;
 
--- Staff use database to monitor stock, view upcoming game sessions and check a customers (Abeda's) loyalty points
+-- Staff use database to monitor stock, view upcoming game sessions and check a customer's (Abeda's) loyalty points
 
 SELECT  *
 FROM products
@@ -208,7 +213,7 @@ ORDER BY stock ASC;
 
 SELECT game_name,
 		session_date,
-		DAYNAME(session_date) as day_of_week,
+		DAYNAME(session_date) AS day_of_week,
 		session_time,
 		num_of_players,
 		price
@@ -217,7 +222,7 @@ WHERE session_date >= '2026-08-29'
 ORDER BY session_date ASC, session_time ASC;
 
 SELECT
-	CONCAT(first_name, ' ', last_name) as full_name,
+	CONCAT(first_name, ' ', last_name) AS full_name,
 	loyalty_points
 FROM customers
 WHERE customer_id = 1;
