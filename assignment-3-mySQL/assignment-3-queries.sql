@@ -32,7 +32,7 @@ JOIN gaming_session_members gsm
 GROUP BY gs.gaming_session_id, gs.game_name, gs.session_date
 ORDER BY gs.session_date ASC;
 
--- What customers have bought overall, loyalty points and the date they bought it.
+-- What customers have bought overall, loyalty points and the date they bought it
 
 SELECT
 	CONCAT (c.first_name, ' ', c.last_name) AS full_name,
