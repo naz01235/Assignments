@@ -1,24 +1,224 @@
-/* I will write queries to add new customers, products, orders and gaming sessions. 
-I will also write queries to retrieve available products, upcoming gaming sessions, customer orders and products in low-stock. 
-As well as, write UPDATE queries to reduce product stock when an item is purchased, to change gaming session information like when the amount of players change due to unforseen circumstances and DELETE queries to remove incorrect orders or cancelled gaming sessions.
+-- QUERIES --
 
-I will have all id's which are also all primary keys to AUTO_INCREMENT. 
-I will use VARCHAR with various amounts for text data like names, emails, product names.
-I will use DECIMAL for prices and total and INT for id names, stock, number of players and available spaces.
-I will use constraints like NOT NULL, UNIQUE and CHECK, also.
+USE boardgames_books_cafe;
+
+-- Checking stock for available products 
+
+SELECT * 
+FROM products
+WHERE stock > 0
+ORDER BY stock DESC;
+
+-- Upcoming gaming sessions
+
+SELECT game_name,
+		session_date,
+		DAYNAME(session_date) as day_of_week,
+		session_time,
+		num_of_players,
+		price
+FROM gaming_sessions
+WHERE session_date >= '2026-08-29'
+ORDER BY session_date ASC, session_time ASC;
+
+-- Check how many customers are attending each gaming session
+
+SELECT gs.game_name,
+		gs.session_date,
+		COUNT(gsm.customer_id) AS num_customers
+FROM gaming_sessions gs
+JOIN gaming_session_members gsm 
+	ON gs.gaming_session_id = gsm.gaming_session_id
+GROUP BY gs.gaming_session_id, gs.game_name, gs.session_date
+ORDER BY gs.session_date ASC;
+
+-- What customers have bought overall, loyalty points and the date they bought it.
+
+SELECT
+	CONCAT (c.first_name, ' ', c.last_name) as full_name,
+	c.loyalty_points,
+	p.name as product_name,
+	oi.quantity,
+	(p.price * oi.quantity) as item_total,
+	o.order_date
+FROM customers c
+JOIN orders o 
+	ON c.customer_id = o.customer_id
+JOIN order_items oi 
+	ON o.order_id = oi.order_id
+JOIN products p 
+	ON oi.product_id = p.product_id
+ORDER BY o.order_date DESC;
+
+-- Products in low-stock
+
+SELECT name, category, price, stock
+FROM products
+WHERE stock <= 2
+ORDER BY stock ASC;
+
+-- Aggregate functions to check stock and prices
+
+SELECT SUM(stock) as total_stock,
+		AVG(price) as avg_product_price,
+		MIN(price) as cheapest_product,
+		MAX(price) as most_expensive_product
+FROM products;
+
+-- Check average price by product category
+
+SELECT 
+    category,
+    COUNT(*) AS num_of_products,
+    AVG(price) AS avg_price
+FROM products
+GROUP BY category
+ORDER BY num_of_products DESC;
+
+-- Update product stock
+
+UPDATE products
+SET stock = stock - 1
+WHERE product_id = 2;
+
+-- Update a gaming session with one less member
+
+UPDATE gaming_sessions
+SET num_of_players = 5
+WHERE gaming_session_id = 1;
+
+-- Deleting a cancelled gaming session 
+
+DELETE FROM gaming_session_members
+WHERE gaming_session_id = 9;
+
+DELETE FROM gaming_sessions
+WHERE gaming_session_id = 9;
+
+-- Check if eligble for reading nook
+
+SELECT DISTINCT
+	CONCAT (c.first_name, ' ', c.last_name) as full_name,
+	'Eligible' AS reading_nook_access
+FROM customers c
+JOIN orders o
+	ON c.customer_id = o.customer_id
+WHERE o.order_date = '2026-08-28'
+ORDER BY full_name ASC;
+
+-- Stored procedure to add loyalty points
+
+DROP PROCEDURE IF EXISTS add_loyalty_points;
+
+DELIMITER //
+
+CREATE PROCEDURE add_loyalty_points(
+	IN customer_id_to_change INT,
+	IN order_total DECIMAL (10,2)
+)
+BEGIN
+    UPDATE customers
+    SET loyalty_points = loyalty_points + FLOOR(order_total)
+    WHERE customer_id = customer_id_to_change;
+END //
+
+DELIMITER ;
+
+SELECT * FROM customers;  
+
+CALL add_loyalty_points(1, 7.25);
+
+SELECT * FROM customers
+WHERE customer_id = 1;
+
+-- Insert new customer
+
+INSERT INTO customers
+
+(first_name, last_name, email, loyalty_points)
+
+VALUES 
+
+('Jamil', 'Ali', 'JALI@yahoo.com', 0);
+
+-- SCENARIO --
+
+-- Abeda comes in and orders a drink
+
+INSERT INTO orders
+
+(customer_id, order_date, total)
+
+VALUES
+
+(1, '2026-08-29', 2.80);
+
+INSERT INTO order_items
+
+(order_id, product_id, quantity)
+
+VALUES (10, 1, 1);
+
+-- Abeda then books a gaming session for four people who are already members therefore she gains 7 loyalty points to be added later
+
+INSERT INTO gaming_sessions
+
+(game_name, session_date, session_time, num_of_players, price)
+
+VALUES 
+
+('Open Booking', '2026-09-01', '18:00:00', 4, 28.00);
+
+INSERT INTO gaming_session_members 
+
+(gaming_session_id, customer_id)
+
+VALUES
+
+(10, 1),
+(10, 2),
+(10, 3),
+(10, 4);
 
 
-I will use aggregate functions like SUM, AVG, MIN and MAX to calculate statistics like total stock, average product price and the cheapest and expensive products.
-I will connect tables with JOIN to show how much a customer has bought already alongside their total loyalty points by including what items they have bought and the date they bought it.
-As well as search for customers that have already bought something today, hence are eligible for the reading nook or check how many customers are attending which differing sessions.
+-- Purchase recorded as an order which means stock levels would change and loyalty points would increase
 
-I will use in-built functions like CONCAT to combine customers' first and last names, DAYNAME to identify the day of gaming sessions and FLOOR to round down to the nearest pound for loyalty points from customer spending.
-I will use ORDER BY to sort results by displaying newest orders first, arranging products by price or display upcoming game sessions in chronological order.
+UPDATE products
+SET stock = stock - 1
+WHERE product_id = 1;
 
-I will create and use a stored procedure for my café's loyalty program, it will calculate and add loyalty points to a customers account based on how much they spend, with every full £1 spend being converted into 1 loyalty point.
+CALL add_loyalty_points(1, 9.80);
 
-I will add a scenario where I will run all commands for someone coming in and ordering a drink, and booking a gaming session for four people.
-Their purchase would be recorded as an order and a gaming session which means the stock levels would change and their loyalty points would increase. 
-If the customer also wanted to use the reading nook, the staff could use the database to check if they have already made a purchase. 
-Staff could also use the database to monitor stock, view upcoming game sessions and check loyalty points. */
+-- Check if Abeda is eligible for reading nook
+
+SELECT DISTINCT
+	CONCAT (c.first_name, ' ', c.last_name) as full_name,
+	'Eligible' AS reading_nook_access
+FROM customers c
+JOIN orders o
+	ON c.customer_id = o.customer_id
+WHERE o.order_date = '2026-08-29'
+ORDER BY full_name ASC;
+
+-- Staff use database to monitor stock, view upcoming game sessions and check a customers (Abeda's) loyalty points
+
+SELECT  *
+FROM products
+ORDER BY stock ASC;
+
+SELECT game_name,
+		session_date,
+		DAYNAME(session_date) as day_of_week,
+		session_time,
+		num_of_players,
+		price
+FROM gaming_sessions
+WHERE session_date >= '2026-08-29'
+ORDER BY session_date ASC, session_time ASC;
+
+SELECT
+	CONCAT(first_name, ' ', last_name) as full_name,
+	loyalty_points
+FROM customers
+WHERE customer_id = 1;
 
