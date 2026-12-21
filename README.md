@@ -3,11 +3,6 @@
 > 
 > Proceed with caution 😆❗
 
-# CFG-Assignments
-A place to store all my CFGdegree assignments!
-
-![CFG Logo](https://media.licdn.com/dms/image/v2/D5622AQFRaenXZUEeuA/feedshare-shrink_800/B56ZeIJFsdG0Ag-/0/1750335774639?e=2147483647&v=beta&t=kPN0HsmZZls0JD2p1UHl9TsP2mEoIYYtuqDlXLQzPAY)
-
 ## About me
 
 Hiya,
@@ -22,7 +17,7 @@ Hiya,
 
 @@Hello World!@@
 
-# Now I have started my CFG Degree and am on the Full Stack Development Pathway! 
+# I have completed my CFG Degree and finished the Full Stack Development Pathway with a 98% Distinction! 
 
 ```
 
