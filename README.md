@@ -26,8 +26,6 @@ Hiya,
 + I have undertook a Level 3 Data Analytics Skills Bootcamp 👢🏕️ [^link]
 
   - which led me to realise my passion for **coding** 💻
-
-    * does *not* lie in Data Science! 📊🧪
       
 [^link]: This is a [link](https://github.com/naz01235/My_Data_Analytics_Portfolio/tree/main) to my previous Data Science project! 
 
